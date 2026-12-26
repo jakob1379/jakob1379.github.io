@@ -105,7 +105,7 @@ The GitHub Actions workflow (`gh-deploy.yml`):
 
 1. Builds the CV (RenderCV)
 2. Builds the Zensical site
-3. Minifies assets (HTML, CSS, JS)
+3. Minifies the HTML pages, including the CSS and JS inside them
 4. Deploys to GitHub Pages
 
 Build artifacts are cached between runs for faster deployments.
