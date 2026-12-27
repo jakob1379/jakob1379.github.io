@@ -39,7 +39,6 @@ fleksibiliet
 fontawesome
 frontmatter
 getfixturevalue
-ghpages
 giscus
 gnused
 Guldberg

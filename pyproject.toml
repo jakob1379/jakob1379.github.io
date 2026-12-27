@@ -43,21 +43,6 @@ build_prod = {sequence = [
   "build",
   "minify"
 ], help = "Build and minify for production."}
-# deploy
-ghpages_deploy = {shell = '''
-# Create or update gh-pages branch with site content
-git checkout --orphan gh-pages 2>/dev/null || git checkout gh-pages
-git rm -rf . || true
-cp -r site/* .
-git add --all
-git commit -m "Deploy $(date +'%Y-%m-%d %H:%M:%S')" --allow-empty
-git push origin gh-pages --force
-git checkout -
-''', help = "Deploy site to GitHub Pages branch"}
-deploy = {sequence = [
-  "build_prod",
-  "ghpages_deploy"
-], help = "Build the site (with minification) and deploy to GitHub Pages."}
 # serve
 _zensical_serve = {cmd = "zensical serve -a localhost:8888"}
 serve = {sequence = [
