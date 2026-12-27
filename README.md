@@ -112,13 +112,7 @@ Build artifacts are cached between runs for faster deployments.
 
 ## Deployment
 
-Deployment happens automatically when changes are pushed to the `main` branch. To deploy manually:
-
-```bash
-poe deploy
-```
-
-This will build the site (with minification) and push to the `gh-pages` branch.
+Deployment happens automatically when changes are pushed to the `main` branch.
 
 ## Project Structure
 
