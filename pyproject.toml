@@ -33,9 +33,8 @@ build_rendercv = {shell = 'cd cv && rendercv render --pdf-path ../docs/assets/Ja
 build_zensical = {cmd = "zensical build", help = "Build the portfolio and Zensical blog."}
 minify = {shell = '''
 cd site && \
-find . -name "*.html" -exec minhtml --minify-js --minify-css {} + && \
-find . -name "*.css" -exec minhtml {} +
-''', help = "Minify HTML, CSS, and JS files in the built site."}
+find . -name "*.html" -exec minhtml --minify-js --minify-css {} +
+''', help = "Minify the built HTML pages, including the CSS and JS inside them."}
 build = {sequence = [
   "build_rendercv",
   "build_zensical"
@@ -69,8 +68,9 @@ serve = {sequence = [
 _test = {cmd = "pytest"}
 test = {sequence = [
   "build_zensical",
+  "minify",
   "_test"
-], help = "Build the site and run Playwright tests."}
+], help = "Build and minify the site, then run Playwright tests."}
 # clean
 _clean_zensical = {shell = 'rm -rf site .cache/zensical .cache/mkdocs .cache/mkdocs-material .cache'}
 _clean_rendercv = {shell = 'rm -rf .rendercv .rendercv-cache .cache/rendercv docs/assets/Jakob_Stender_Guldberg_CV.pdf'}

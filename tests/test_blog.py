@@ -156,6 +156,23 @@ def test_blog_post_keeps_reading_features(page) -> None:
     expect(page.locator("script[src*='giscus.app/client.js']")).to_have_count(1)
 
 
+def test_code_copy_button_icon_loads(page, site_url) -> None:
+    page.goto(f"{site_url}/blog/posts/using-secrets-in-dotenv/")
+
+    copy_button = page.locator(".md-code__button[data-md-type='copy']").first
+    expect(copy_button).to_be_visible()
+    copy_button.evaluate(
+        """
+        async (button) => {
+          const mask = getComputedStyle(button, '::after').maskImage;
+          const icon = new Image();
+          icon.src = JSON.parse(mask.slice('url('.length, -1));
+          await icon.decode();
+        }
+        """
+    )
+
+
 def view_transition_contract(page) -> dict[str, object]:
     return page.evaluate(
         """
