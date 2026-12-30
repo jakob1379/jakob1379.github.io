@@ -60,6 +60,9 @@ visual language and are automatically deployed to GitHub Pages.
 This generates the complete static site in `site/`: the portfolio at `/` and the Zensical blog at
 `/blog/`.
 
+The CV step needs network access the first time: RenderCV downloads its Typst packages from
+`packages.typst.org`.
+
 - **Build with minification** (production):
 
   ```bash
@@ -112,7 +115,8 @@ Build artifacts are cached between runs for faster deployments.
 
 ## Deployment
 
-Deployment happens automatically when changes are pushed to the `main` branch.
+Deployment happens automatically when changes are pushed to the `main` branch. GitHub Actions
+publishes the built `site/` folder. The `gh-pages` branch is not used.
 
 ## Project Structure
 

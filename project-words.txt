@@ -92,6 +92,7 @@ texlive
 tryg
 twemoji
 Typer
+typst
 venv
 webapps
 widthxheight
