@@ -204,8 +204,9 @@
             export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=true
             export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 
-            # 4. Ensure greenlet can find libstdc++
-            export LD_LIBRARY_PATH=${pkgs.stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH
+            # 4. Ensure greenlet can find libstdc++. Leave out the host's path:
+            #    the browsers fail on libraries built for a newer glibc.
+            export LD_LIBRARY_PATH=${pkgs.stdenv.cc.cc.lib}/lib
           '';
         };
       in
