@@ -31,6 +31,7 @@ ignorePaths:
   - .venv/**
   - site/**  # Zensical build output
   - '**/node_modules/**'
+  - docs/javascripts/vendor/**
   - flake.lock
   - '**/*.lock'
   - '**/package-lock.json'

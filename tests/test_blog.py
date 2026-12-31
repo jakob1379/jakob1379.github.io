@@ -1,3 +1,5 @@
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -70,7 +72,7 @@ def test_blog_index_uses_portfolio_design_language(page) -> None:
     )
     assert heading_size <= 88
     expect(page.locator(".brand-mark")).to_have_text("JG")
-    expect(page.locator(".note-card")).to_have_count(1)
+    expect(page.locator(".note-card")).to_have_count(2)
     assert (
         page.get_by_label("Primary navigation").get_by_role("link").all_inner_texts()
         == NAV_LABELS
@@ -154,6 +156,43 @@ def test_blog_post_keeps_reading_features(page) -> None:
     expect(page.locator(".post-meta")).to_contain_text("Field note 001")
     expect(page.locator("pre code").first).to_contain_text("uv tool install keyring")
     expect(page.locator("script[src*='giscus.app/client.js']")).to_have_count(1)
+
+
+def test_benchmark_post_renders_its_main_features(page, site_url) -> None:
+    page.goto(f"{site_url}/blog/posts/mojo-blood-rust-simd/")
+
+    expect(page.locator(".post-meta")).to_contain_text("Field note 002")
+
+    # Picking a language in one tab group switches the other one too.
+    rust_tabs = page.locator(".tabbed-labels").get_by_text("Rust", exact=True)
+    expect(rust_tabs).to_have_count(2)
+    rust_tabs.first.click()
+    expect(page.locator(".filename", has_text="rust/simd.rs")).to_be_visible()
+    expect(page.locator(".md-annotation:visible")).to_have_count(3)
+
+    # The numbers sit in the HTML, so they do not depend on scripts.
+    expect(page.locator(".bench").first.get_by_role("img")).to_have_count(7)
+    expect(page.locator("script[src*='unpkg.com/mermaid@'][integrity]")).to_have_count(1)
+
+    page.get_by_text("How a kernel time is calculated").click()
+    expect(page.locator(".arithmatex math")).to_have_count(4)
+
+    page.get_by_text("All the numbers, run 2").click()
+    table = page.locator("details[open] .sortable")
+    heading = table.get_by_role("button", name="Naive loops, ms")
+    heading.click()
+    expect(table.locator("tbody tr").first).to_contain_text("6.17")
+    heading.click()
+    expect(table.locator("tbody tr").first).to_contain_text("304.81")
+
+    archive = page.get_by_role("link", name="Download the source archive")
+    assert page.request.get(archive.evaluate("link => link.href")).ok
+
+
+def test_benchmark_figures_match_the_published_results() -> None:
+    subprocess.run(
+        [sys.executable, "tools/mojo_blood_rust_figures.py", "--check"], check=True
+    )
 
 
 def test_code_copy_button_icon_loads(page, site_url) -> None:

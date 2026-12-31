@@ -14,6 +14,14 @@
 {% block extrahead %}
   <meta name="theme-color" content="#0f7d82">
   <meta property="og:site_name" content="Jakob Stender Guldberg / Field Notes">
+  {# Loaded only by pages that use them. The theme falls back to the newest
+     mermaid 11 from unpkg.com when it finds none, so pin the version here. #}
+  {% if 'class="mermaid"' in page.content %}
+    <script defer src="https://unpkg.com/mermaid@11.17.2/dist/mermaid.min.js" integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2" crossorigin="anonymous"></script>
+  {% endif %}
+  {% if 'class="arithmatex"' in page.content %}
+    <script defer src="{{ 'javascripts/vendor/katex.min.js' | url }}"></script>
+  {% endif %}
 {% endblock %}
 
 {% block header %}

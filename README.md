@@ -125,6 +125,8 @@ publishes the built `site/` folder. The `gh-pages` branch is not used.
 │   ├── blog/               # Blog posts
 │   ├── stylesheets/        # Custom CSS
 │   └── javascripts/        # Custom JavaScript
+├── includes/               # Generated charts and tables that posts pull in
+├── tools/                  # Scripts that generate them
 ├── cv/                     # CV source (YAML) and RenderCV configuration
 ├── overrides/              # Zensical templates, including the custom portfolio homepage
 ├── pyproject.toml          # Python dependencies and Poe tasks

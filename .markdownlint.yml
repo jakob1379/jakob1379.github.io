@@ -2,3 +2,5 @@
 MD013: false
 MD033: false
 MD041: false
+# Content tabs and admonitions indent their body, which this rule reads as code.
+MD046: false
