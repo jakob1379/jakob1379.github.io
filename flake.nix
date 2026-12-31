@@ -97,6 +97,10 @@
           poppler-utils # pdftotext, for the ATS text-layer check
         ];
 
+        # Encrypted without the git-crypt key, and a frozen record with it
+        # (see cspell.config.yaml), so no hook may rewrite these files.
+        frozen = [ "^cv/vault/archive/" ];
+
         preCommitCheck = git-hooks.lib.${system}.run {
           src = ./.;
           default_stages = [
@@ -110,13 +114,20 @@
             check-merge-conflicts.enable = true;
             check-toml.enable = true;
             detect-private-keys.enable = true;
-            end-of-file-fixer.enable = true;
+            end-of-file-fixer = {
+              enable = true;
+              excludes = frozen;
+            };
             fix-byte-order-marker.enable = true;
             mixed-line-endings = {
               enable = true;
               args = [ "--fix=auto" ];
+              excludes = frozen;
             };
-            trim-trailing-whitespace.enable = true;
+            trim-trailing-whitespace = {
+              enable = true;
+              excludes = frozen;
+            };
 
             # Replaces codespell, which was monolingual and ran with
             # --write-changes, so it rewrote Danish words it did not recognise.
@@ -199,6 +210,7 @@
               package = pkgs.yamlfix;
               entry = lib.getExe pkgs.yamlfix;
               files = "\\.(yml|yaml)$";
+              excludes = frozen;
             };
 
             zensical-build-check = {
