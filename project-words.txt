@@ -27,6 +27,7 @@ crossfade
 crossfades
 crossfading
 Darerl
+diffutils
 DIKU
 direnv
 dotenv
@@ -40,6 +41,7 @@ fontawesome
 frontmatter
 getfixturevalue
 giscus
+gitcrypt
 gnused
 Guldberg
 htmltitle
