@@ -96,14 +96,14 @@ def chart(first, second, series, low, high, ticks, scale, left, right, caption, 
 
 def fragments():
     one, two = load("results-simd-1"), load("results-simd-2")
-    before, after = load("results-first-pass"), load("results")
+    before, after = load("results-ports-1"), load("results-ports-2")
     versus = [("mojo", "mojo_simd/rust_simd"), ("blood", "blood_simd/rust_simd")]
     gains = [(n, f"{n}_simd/{n}_base") for n in LANGUAGES]
     pairs = [*versus, ("mojo", "mojo_simd/blood_simd")]
     yield "relative.html", chart(
-        one, two, versus, 0.85, 1.15, [0.9, 1, 1.1], lambda v: v, "faster than Rust", "slower",
+        one, two, versus, 0.85, 1.2, [0.9, 1, 1.1], lambda v: v, "faster than Rust", "slower",
         "Explicit SIMD, time relative to Rust. Rust is the line at 1. "
-        "The axis runs from 0.85 to 1.15, not from 0.", True)
+        "The axis runs from 0.85 to 1.2, not from 0.", True)
     yield "gain.html", chart(
         one, two, gains, 0.095, 1.4, [0.125, 0.25, 0.5, 1], math.log, "SIMD helps", "loses",
         "Time with explicit SIMD divided by time with naive loops, same language. "
@@ -120,8 +120,9 @@ def fragments():
           "1.00" if n == "rust" else cell(one[k]["ratios"][f"{n}_simd/rust_simd"], two[k]["ratios"][f"{n}_simd/rust_simd"])]
          for k in KERNELS for n in LANGUAGES], words=2)
     yield "ports.md", table(
-        ["Kernel", "Mojo / Rust", "Mojo / Blood, no overflow checks"],
-        [[f"`{k}`", *(cell(before[k]["ratios"][r], after[k]["ratios"][r]) for r in ("mojo/rust", "mojo/blood_wrap"))]
+        ["Kernel", "Mojo, ms", "Rust, ms", "Blood, ms", "Mojo / Rust", "Mojo / Blood"],
+        [[f"`{k}`", *(milliseconds(after[k]["cells"][b]) for b in ("mojo", "rust", "blood_wrap")),
+          *(cell(before[k]["ratios"][r], after[k]["ratios"][r]) for r in ("mojo/rust", "mojo/blood_wrap"))]
          for k in after])
 
 

@@ -702,7 +702,8 @@ a {
   line-height: 1.1;
 }
 
-.md-typeset table:not([class]) td {
+.md-typeset .sortable td,
+.md-typeset .nowrap td {
   white-space: nowrap;
 }
 

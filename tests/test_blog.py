@@ -128,6 +128,16 @@ def test_navigation_geometry_matches_between_portfolio_and_blog(page) -> None:
     assert blog_navigation == portfolio_navigation
 
 
+def test_phone_gutter_matches_between_portfolio_and_blog(page) -> None:
+    page.set_viewport_size({"width": 375, "height": 812})
+    lefts = []
+    for path in ("index.html", "blog/index.html"):
+        open_site_page(page, path)
+        lefts.append(page.locator(".brand-mark").bounding_box()["x"])
+
+    assert lefts[0] == lefts[1]
+
+
 def test_blog_mobile_navigation_keeps_search_and_links(page) -> None:
     page.set_viewport_size({"width": 375, "height": 812})
     open_site_page(page, "blog/index.html")
@@ -181,9 +191,9 @@ def test_benchmark_post_renders_its_main_features(page, site_url) -> None:
     table = page.locator("details[open] .sortable")
     heading = table.get_by_role("button", name="Naive loops, ms")
     heading.click()
-    expect(table.locator("tbody tr").first).to_contain_text("6.17")
+    expect(table.locator("tbody tr").first).to_contain_text("5.85")
     heading.click()
-    expect(table.locator("tbody tr").first).to_contain_text("304.81")
+    expect(table.locator("tbody tr").first).to_contain_text("274.10")
 
     archive = page.get_by_role("link", name="Download the source archive")
     assert page.request.get(archive.evaluate("link => link.href")).ok
