@@ -1,5 +1,6 @@
 import subprocess
 import sys
+import tarfile
 from pathlib import Path
 
 import pytest
@@ -203,6 +204,12 @@ def test_benchmark_figures_match_the_published_results() -> None:
     subprocess.run(
         [sys.executable, "tools/mojo_blood_rust_figures.py", "--check"], check=True
     )
+
+
+def test_benchmark_archive_has_no_hidden_files() -> None:
+    with tarfile.open("docs/assets/mojo-blood-rust-simd/mojo-blood-rust-bench.tar.gz") as archive:
+        parts = [part for name in archive.getnames() for part in Path(name).parts]
+    assert not [part for part in parts if part.startswith(".")]
 
 
 def test_code_copy_button_icon_loads(page, site_url) -> None:

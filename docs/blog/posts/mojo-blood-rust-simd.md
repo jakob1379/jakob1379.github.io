@@ -366,8 +366,8 @@ python3 bench.py --simd --cpu 0 --out my-simd.json   # the seven SIMD kernels
 ```
 
 `--cpu` is the logical processor to pin to. The script expects a processor with SMT
-(hyper-threading) turned on. The first command took about 20 minutes here and the second about 15, and I
-ran both twice. The Blood and Rust programs are derived from David Krcek's [blood-testlabor][testlabor], and his MIT licence is in the
+(hyper-threading) turned on. The 15 literal ports took about 20 minutes here and the SIMD kernels about 15,
+and I ran both twice. The Blood and Rust programs are derived from David Krcek's [blood-testlabor][testlabor], and his MIT licence is in the
 archive as `LICENSE-upstream`.
 
 [article]: https://www.rotecodefraktion.de/en/blog/blood-programmiersprache-rust-vergleich/
