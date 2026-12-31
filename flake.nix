@@ -60,6 +60,26 @@
           '';
         };
 
+        gitCryptBlobGuard = pkgs.writeShellApplication {
+          name = "git-crypt-blob-guard";
+          runtimeInputs = [
+            pkgs.diffutils
+            pkgs.git
+          ];
+          text = ''
+            # `nix flake check` copies the files into a new repository with no
+            # remote and no git-crypt filter, so its blobs prove nothing.
+            [ -n "$(git remote)" ] || exit 0
+            while IFS= read -r -d "" f; do
+              if [ "$(git cat-file -s ":$f")" != 0 ] &&
+                ! cmp -s -n 10 <(git cat-file blob ":$f") <(printf '\0GITCRYPT\0'); then
+                echo "error: $f is not encrypted in git. Run: git-crypt unlock && git add --renormalize cv/vault" >&2
+                exit 1
+              fi
+            done < <(git ls-files -z -- cv/vault)
+          '';
+        };
+
         devPackages = with pkgs; [
           act
           git-crypt
@@ -116,6 +136,14 @@
               # lockfiles, fonts and binaries. ignorePaths in the config is the
               # second line of defence.
               files = "\\.(md|mdown|markdown|txt|tex|cls|html|ts|js|py|nix|ya?ml|json|toml)$";
+            };
+
+            git-crypt-blob-guard = {
+              enable = true;
+              name = "cv/vault is encrypted in git";
+              entry = "${gitCryptBlobGuard}/bin/git-crypt-blob-guard";
+              files = "^cv/vault/";
+              pass_filenames = false;
             };
 
             git-crypt-empty-guard = {
