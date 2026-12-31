@@ -4,7 +4,11 @@ site_url = "https://jgalabs.dk/"
 site_description = "Field notes on scientific software, data workflows, and practical engineering by Jakob Stender Guldberg"
 copyright = "Copyright © 2026 Jakob Stender Guldberg"
 extra_css = ["stylesheets/extra.css"]
-extra_javascript = ["javascripts/extra.js", "javascripts/nav-transition.js"]
+extra_javascript = [
+  "javascripts/extra.js",
+  "javascripts/nav-transition.js",
+  {path = "javascripts/article.js", defer = true}
+]
 
 [project.extra]
 homepage = "/"
@@ -61,7 +65,16 @@ emoji_index = "zensical.extensions.emoji.twemoji"
 
 [project.markdown_extensions.pymdownx.smartsymbols]
 
+# Generated charts and tables, see tools/. The build cache does not notice when
+# these files change: remove .cache after regenerating them.
+[project.markdown_extensions.pymdownx.snippets]
+base_path = ["includes"]
+check_paths = true
+
 [project.markdown_extensions.pymdownx.superfences]
+custom_fences = [
+  {name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format"}
+]
 
 [project.markdown_extensions.pymdownx.tabbed]
 alternate_style = true
@@ -83,7 +96,9 @@ favicon = "assets/goose.png"
 features = [
     "content.code.annotate",
     "content.code.copy",
+    "content.footnote.tooltips",
     "content.tabs.link",
+    "content.tooltips",
     "navigation.footer",
     "navigation.top",
     "navigation.tracking",
