@@ -33,7 +33,7 @@ build_rendercv = {shell = 'cd cv && rendercv render --pdf-path ../docs/assets/Ja
 build_zensical = {cmd = "zensical build", help = "Build the portfolio and Zensical blog."}
 minify = {shell = '''
 cd site && \
-find . -name "*.html" -exec minhtml --minify-js --minify-css {} +
+find . -name "*.html" -exec minhtml --keep-closing-tags --minify-js --minify-css {} +
 ''', help = "Minify the built HTML pages, including the CSS and JS inside them."}
 build = {sequence = [
   "build_rendercv",

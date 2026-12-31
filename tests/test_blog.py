@@ -1,3 +1,4 @@
+import re
 import subprocess
 import sys
 import tarfile
@@ -210,6 +211,14 @@ def test_benchmark_archive_has_no_hidden_files() -> None:
     with tarfile.open("docs/assets/mojo-blood-rust-simd/mojo-blood-rust-bench.tar.gz") as archive:
         parts = [part for name in archive.getnames() for part in Path(name).parts]
     assert not [part for part in parts if part.startswith(".")]
+
+
+def test_minified_pages_keep_closing_table_tags() -> None:
+    """The deploy can minify an already minified site, and minhtml misreads tables
+    whose closing tags it dropped the first time."""
+    html = (SITE_PATH / "blog/posts/mojo-blood-rust-simd/index.html").read_text()
+    for tag in ("table", "tr", "td"):
+        assert len(re.findall(rf"<{tag}[ >]", html)) == html.count(f"</{tag}>") > 0
 
 
 def test_code_copy_button_icon_loads(page, site_url) -> None:
